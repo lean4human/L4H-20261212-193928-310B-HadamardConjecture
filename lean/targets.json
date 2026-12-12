@@ -31,8 +31,8 @@
         "locator": "Comptes rendus 116 (1893), printed p. 1501, final sentence of Hadamard’s note. The fixed Formal Conjectures restatement is at lines 149–154.",
         "path": "README.md",
         "prior_credit": "Jacques Hadamard posed the question of real equality and gave examples of orders twelve and twenty. Raymond Paley later stated the conjecture and gave infinite families. Levent Alpöge, Philippe Voinov, Saul Reynolds-Haertle and Claude produced twelve further examples in 2026. Paul Lezeau formalized the order-668 case.",
-        "revision": "6794352f62df5ce20ab65267a646cef3be4eb1a1",
-        "sha256": "2560b0880cc6ff3998819f7c0d1d7744d1fe359d4672d8714174e78d8429b4ce"
+        "revision": "212ae456a3f5f5829407e267ed81055e2b8e73d9",
+        "sha256": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8"
       },
       "state": "preparing",
       "target_digest": "54b7eca8cc6d66344966ff0d6abf1631740b01ce606e2303024432908b1153e3"
