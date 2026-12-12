@@ -24,6 +24,30 @@
           "value": "这道题问实正负一矩阵能否在每个允许的阶数达到行列式上界。证明须覆盖全部正的四倍数阶。否证须确立一个这样的阶数，并排除该阶数的所有正负一矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible order is four. Zero is explicitly excluded, and the classical matrices of orders one and two lie outside the divisibility hypothesis. The order remains unbounded above.",
+        "correspondence": {
+          "conclusion": "For each such order a real square matrix exists with both the pointwise sign condition and the exact row Gram equality.",
+          "correspondence": "Every row has squared norm n because it has n sign entries. The row Gram matrix therefore has diagonal n, and the vanishing off the diagonal is precisely orthogonality of distinct rows. The normalized real determinant bound is attained exactly when the rows have the maximum norms and are mutually orthogonal.",
+          "definitions": "A Hadamard matrix of order n is a real square matrix indexed by n rows and n columns whose entries are each one or minus one and whose row Gram matrix is n times the identity.",
+          "hypotheses": "The only hypotheses concern the order. It is a natural number, strictly positive and divisible by four.",
+          "reviewer": "site-review-ZeV_E5Kur1QkbMJtWBllKovxpNxR3aygBGUc6m17tyM",
+          "scope": "The proposition is the full universal yes-or-no assertion about the real equality case at positive multiples of four. Its negation requires an eligible order with no Hadamard matrix. The known constructions are partial results and impose no upper bound on the quantified order.",
+          "source_statement": "The final sentence on printed page 1501 asks whether real maximum determinants exist whenever the order is divisible by four. The first page normalizes the entry bound to one and describes its equality case. https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n17.jpg https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n18.jpg"
+        },
+        "dependencies": "The frozen statement imports Mathlib for finite indices, real matrices, transpose, multiplication, the scalar action and the matrix identity. The statement is closed and does not depend on a Formal Conjectures theorem, a finite construction or a determinant computation. The equivalences here are mathematical arguments from the displayed statement. The target was checked by source inspection, with local formula rendering in KaTeX.",
+        "domains": "The order ranges over natural numbers, the matrix entries are real, and both indices range over Fin n. The witness may depend on n. The sign disjunction ranges over every pair of indices for that same witness.",
+        "evidence": {
+          "audit_sha256": "88d3f8f0bca5e79909f01c71307c597a8a934b3de14b3bd46af7f8f79cd3ba31",
+          "owner_pull_request": 1,
+          "proposal_sha256": "badbdd003e69434c12cd5eccc4ba6b294a885bef571d9f71e07eb8aef485d9cc"
+        },
+        "nonvacuity": "Order four satisfies both hypotheses and admits the usual four-by-four Sylvester sign matrix. Its row self-products are four and the six distinct row pairings vanish. The admissible orders are all positive multiples of four.",
+        "preparer": "site-publication-212ae456a3f5f5829407e267ed81055e2b8e73d9",
+        "reviewer": "site-review-ZeV_E5Kur1QkbMJtWBllKovxpNxR3aygBGUc6m17tyM",
+        "source_sha256": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8",
+        "target_digest": "54b7eca8cc6d66344966ff0d6abf1631740b01ce606e2303024432908b1153e3"
+      },
       "source": {
         "authors": [
           "Jacques Hadamard"
@@ -34,7 +58,7 @@
         "revision": "212ae456a3f5f5829407e267ed81055e2b8e73d9",
         "sha256": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54b7eca8cc6d66344966ff0d6abf1631740b01ce606e2303024432908b1153e3"
     }
   }

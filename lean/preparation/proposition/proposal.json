@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ divisible by $4$",
+      "id": "admissible-orders",
+      "lean_fragment": "∀ n : ℕ, 0 < n → 4 ∣ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist an $n\\times n$ matrix $H$",
+      "id": "real-square-witness",
+      "lean_fragment": "∃ H : Matrix (Fin n) (Fin n) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with entries in $\\{-1,1\\}$",
+      "id": "sign-entries",
+      "lean_fragment": "∀ i j : Fin n, H i j = 1 ∨ H i j = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose distinct rows are orthogonal?",
+      "id": "orthogonal-rows",
+      "lean_fragment": "      H * H.transpose = (n : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is there a sign matrix satisfying $HH^{\\mathsf T}=nI_n$ for every such order?",
+      "id": "scaled-identity",
+      "lean_fragment": "∀ n : ℕ, 0 < n → 4 ∣ n →\n  ∃ H : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j : Fin n, H i j = 1 ∨ H i j = -1) ∧\n      H * H.transpose = (n : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-212ae456a3f5f5829407e267ed81055e2b8e73d9",
+  "reading": {
+    "en": {
+      "contribution": "A proof would construct or establish the existence of a matrix at every eligible order. A disproof would give one eligible order and show that every sign matrix of that order fails the required row orthogonality. The December 2026 Hadamard Matrix Explorer records constructions through order three thousand and lists order three thousand four as its first unresolved case.",
+      "credit": "Jacques Hadamard posed the real equality question and gave examples of orders twelve and twenty. Raymond Paley later stated the conjecture and gave infinite families. Levent Alpöge, Philippe Voinov, Saul Reynolds-Haertle and Claude supplied twelve further examples in August 2026. Paul Lezeau formalized one of them at order six hundred sixty-eight. Robert Hanson supplied constructions at orders two thousand three hundred ninety-six and two thousand nine hundred fifty-six in December 2026.",
+      "motivation": "Hadamard asked whether the largest possible determinant magnitude can be attained by a real matrix at every positive order divisible by four. Equality calls for a square array of signs whose rows are mutually orthogonal, a condition that connects determinant bounds with combinatorial constructions.",
+      "statement": "For every positive integer $n$ divisible by $4$, does there exist an $n\\times n$ matrix $H$ with entries in $\\{-1,1\\}$ whose distinct rows are orthogonal? Equivalently, is there a sign matrix satisfying $HH^{\\mathsf T}=nI_n$ for every such order?",
+      "title": "Hadamard conjecture"
+    },
+    "zh": {
+      "contribution": "证明须为每个允许的阶数建立矩阵的存在性。否证须给出一个允许的阶数，并证明该阶的所有正负一矩阵都无法满足行正交条件。二〇二六年十二月的 Hadamard Matrix Explorer 收录了截至三千阶的全部允许阶数的构造，列出的首个待解阶数是三千零四。",
+      "credit": "雅克·阿达马提出实矩阵的等号问题，给出了十二阶和二十阶的例子。雷蒙德·佩利后来陈述这一猜想，并给出了无穷族。莱文特·阿尔珀格、菲利普·瓦伊诺夫、索尔·雷诺兹-黑特尔和 Claude 于二〇二六年八月给出另外十二个阶数的构造。保罗·勒佐形式化了其中的六百六十八阶情形。罗伯特·汉森于同年十二月给出二千三百九十六阶和二千九百五十六阶的构造。",
+      "motivation": "阿达马问，在每个能被四整除的正整数阶上，实矩阵能否达到行列式绝对值的上界。等号要求矩阵的元素都取正一或负一，且任意两条不同行正交，把行列式不等式和组合构造联系起来。",
+      "statement": "对每个能被 $4$ 整除的正整数 $n$，是否存在一个 $n\\times n$ 矩阵 $H$，其元素均为 $-1$ 或 $1$，且任意两条不同行正交？等价地，每个这样的阶数是否都有满足 $HH^{\\mathsf T}=nI_n$ 的正负一矩阵？",
+      "title": "Hadamard 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-193928-310B-HadamardConjecture",
+  "review_scope": {
+    "boundary_cases": "The first admissible order is four. Zero is explicitly excluded, and the classical matrices of orders one and two lie outside the divisibility hypothesis. The order remains unbounded above.",
+    "correspondence": {
+      "conclusion": "For each such order a real square matrix exists with both the pointwise sign condition and the exact row Gram equality.",
+      "correspondence": "Every row has squared norm n because it has n sign entries. The row Gram matrix therefore has diagonal n, and the vanishing off the diagonal is precisely orthogonality of distinct rows. The normalized real determinant bound is attained exactly when the rows have the maximum norms and are mutually orthogonal.",
+      "definitions": "A Hadamard matrix of order n is a real square matrix indexed by n rows and n columns whose entries are each one or minus one and whose row Gram matrix is n times the identity.",
+      "hypotheses": "The only hypotheses concern the order. It is a natural number, strictly positive and divisible by four.",
+      "reviewer": "site-review-ZeV_E5Kur1QkbMJtWBllKovxpNxR3aygBGUc6m17tyM",
+      "scope": "The proposition is the full universal yes-or-no assertion about the real equality case at positive multiples of four. Its negation requires an eligible order with no Hadamard matrix. The known constructions are partial results and impose no upper bound on the quantified order.",
+      "source_statement": "The final sentence on printed page 1501 asks whether real maximum determinants exist whenever the order is divisible by four. The first page normalizes the entry bound to one and describes its equality case. https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n17.jpg https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n18.jpg"
+    },
+    "dependencies": "The frozen statement imports Mathlib for finite indices, real matrices, transpose, multiplication, the scalar action and the matrix identity. The statement is closed and does not depend on a Formal Conjectures theorem, a finite construction or a determinant computation. The equivalences here are mathematical arguments from the displayed statement. The target was checked by source inspection, with local formula rendering in KaTeX.",
+    "domains": "The order ranges over natural numbers, the matrix entries are real, and both indices range over Fin n. The witness may depend on n. The sign disjunction ranges over every pair of indices for that same witness.",
+    "nonvacuity": "Order four satisfies both hypotheses and admits the usual four-by-four Sylvester sign matrix. Its row self-products are four and the six distinct row pairings vanish. The admissible orders are all positive multiples of four.",
+    "preparer": "site-publication-212ae456a3f5f5829407e267ed81055e2b8e73d9",
+    "reviewer": "site-review-ZeV_E5Kur1QkbMJtWBllKovxpNxR3aygBGUc6m17tyM",
+    "source_sha256": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8",
+    "target_digest": "54b7eca8cc6d66344966ff0d6abf1631740b01ce606e2303024432908b1153e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jacques Hadamard"
+    ],
+    "locator": "Comptes rendus 116 (1893), printed p. 1501, final sentence of Hadamard’s note. The fixed Formal Conjectures restatement is at lines 149–154.",
+    "path": "README.md",
+    "prior_credit": "Jacques Hadamard posed the question of real equality and gave examples of orders twelve and twenty. Raymond Paley later stated the conjecture and gave infinite families. Levent Alpöge, Philippe Voinov, Saul Reynolds-Haertle and Claude produced twelve further examples in 2026. Paul Lezeau formalized the order-668 case.",
+    "revision": "212ae456a3f5f5829407e267ed81055e2b8e73d9",
+    "sha256": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8"
+  },
+  "source_digest": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8",
+  "sources": {
+    "README.md": {
+      "sha256": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 0 < n → 4 ∣ n →\n  ∃ H : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j : Fin n, H i j = 1 ∨ H i j = -1) ∧\n      H * H.transpose = (n : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "54b7eca8cc6d66344966ff0d6abf1631740b01ce606e2303024432908b1153e3"
+  },
+  "target_id": "proposition"
+}
