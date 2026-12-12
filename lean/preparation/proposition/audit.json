@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the positivity antecedent fails, even though four divides zero. Orders one and two fail the divisibility condition, and n = 4 is the least order at which both antecedents hold.",
+      "clause": "admissible-orders",
+      "conclusion": "The consequent is a separate matrix existence claim at each eligible order. There is no uniform witness shared between orders.",
+      "definitions": "For a natural n, divisibility by four means that n equals four times a natural number k. Positivity of n then forces k to be positive.",
+      "dependencies": "This clause uses natural-number comparison and divisibility. The pinned upstream statement at line 153 quantifies over all k and separately treats its zero instance at lines 164 through 167. Its positive cases correspond via n = 4k, and appending the upstream zero case recovers its formulation. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Hadamard.lean#L149-L167",
+      "hypotheses": "The frozen text requires n to be positive and divisible by four. The Lean antecedents 0 < n and 4 ∣ n impose exactly these conditions.",
+      "nonvacuity": "Every order n = 4k with k positive lies in the domain, so there are infinitely many instances. In particular, the order-four instance has an explicit Sylvester witness.",
+      "quantifiers": "The universal binder ranges over all natural numbers n. The two implications apply the existence claim to each n for which both antecedents hold.",
+      "scope_and_credit": "Hadamard ends by saying he could not ascertain whether such real determinants exist every time n is divisible by four. The pinned Formal Conjectures comment paraphrases the history as asking for which values they exist. The primary text supplies the explicit every-time quantifier. Egan and coauthors also attribute the later universal conjecture and infinite families to Paley. https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n18.jpg https://arxiv.org/html/2610.27175v2#S1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the witness has sixteen entries and four row vectors. The natural-index types introduce no extra rows, columns or choice of dimension.",
+      "clause": "real-square-witness",
+      "conclusion": "The existential claim supplies a square matrix of the specified order. The subsequent conjunction requires that this very matrix has sign entries and orthogonal distinct rows.",
+      "definitions": "The type Matrix (Fin n) (Fin n) ℝ is a real matrix with exactly n rows and n columns. Fin n enumerates the natural indices from zero through n minus one.",
+      "dependencies": "Only the standard Mathlib types for finite indices, real numbers and matrices are needed to state the witness type.",
+      "hypotheses": "The two indices use the same size n, and the entries lie in the real field as stated in the frozen assumptions.",
+      "nonvacuity": "For positive n both index sets are inhabited. Although real matrices of a given size exist without constraints, the conjunction requires an actual witness with both Hadamard properties.",
+      "quantifiers": "The existential binder for H follows the universal order and both antecedents, so H may be chosen separately for each admissible n.",
+      "scope_and_credit": "The original note distinguishes real equality examples from the complex maximum, which it attains through a Vandermonde determinant at every order. Hadamard identifies real examples at orders twelve and twenty on the following page. https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n17.jpg https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n18.jpg",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single zero or any other value outside the sign set violates the clause. At n = 4 it applies to all sixteen entries.",
+      "clause": "sign-entries",
+      "conclusion": "Each entry has absolute value one and its square equals one. Conversely, every real entry with absolute value one satisfies the stated disjunction.",
+      "definitions": "The disjunction H i j = 1 ∨ H i j = -1 is membership in the two-element sign set over the reals. It includes all positions, including the main diagonal.",
+      "dependencies": "The equivalence with the pinned upstream two-element Finset membership uses the same real numerals. The original determinant bound also forces every entry to have absolute value one at equality. https://arxiv.org/html/2610.27175v2#S1",
+      "hypotheses": "The entries are interpreted in the real field and the witness already has the specified square shape. No normal form for a row or column is imposed.",
+      "nonvacuity": "A sign matrix can be populated at every admissible order, and its rows automatically have squared norm n. The off-diagonal equalities impose the additional orthogonality requirement.",
+      "quantifiers": "The universally bound i and j range independently over Fin n within the chosen witness. The resulting predicate must hold for all n squared positions.",
+      "scope_and_credit": "Hadamard's normalization bounds the modulus of the entries by one. For a real maximizing matrix, saturated row norms give precisely the individual sign restrictions used here. https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n17.jpg",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order four there are six unordered distinct pairs and four diagonal self-products. Both orientations of each distinct pair give the same scalar.",
+      "clause": "orthogonal-rows",
+      "conclusion": "Orthogonality of distinct rows gives zero at every off-diagonal position. Together with the self-products this yields exactly n times the identity. Conversely, the matrix equality implies all distinct-row dot products vanish.",
+      "definitions": "The entry at i,j of H times its transpose is the sum over k of H i k times H j k. This is the real dot product of rows i and j.",
+      "dependencies": "Finite matrix multiplication, transpose and the real dot product give the entrywise correspondence. The upstream alternate predicate uses the column Gram equation. Transposing the sign matrix interchanges the two Gram formulations and preserves every entry restriction. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Hadamard.lean#L36-L54",
+      "hypotheses": "The sign condition for the same H makes every square H i k times H i k equal to one, so every row self-product is n.",
+      "nonvacuity": "Four Sylvester rows with respective sign patterns ++++, +-+-, ++-- and +--+ have squared norms four and each distinct pair agrees in two positions and differs in two.",
+      "quantifiers": "Matrix equality holds at every ordered pair of indices i and j. Its off-diagonal equations cover each pair of distinct rows, and its diagonal equations cover each row separately.",
+      "scope_and_credit": "The Gram equation is the real equality case of Hadamard's determinant bound. Over the reals, taking the transpose yields the same existence problem in the column convention used by the pinned Formal Conjectures restatement. https://arxiv.org/html/2610.27175v2#S1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order four requires the whole product to equal four times the four-by-four identity. No finite frontier is imposed by the statement. A counterexample must be a positive multiple of four at which every matrix fails the conjunction.",
+      "clause": "scaled-identity",
+      "conclusion": "The written product is exactly H times its transpose with the stated scaling. Taking determinants gives det(H) squared equal to n to the power n, which yields determinant magnitude n to the power n over two. Conversely, equality in the real Hadamard bound forces mutually orthogonal rows and squared row norms n.",
+      "definitions": "In the right-hand side, the cast of n is a real scalar and the typed numeral one is the identity matrix. The scalar action gives n at i = j and zero at i ≠ j.",
+      "dependencies": "The exact identity uses Mathlib matrix multiplication, transpose and scalar multiplication. The determinant argument uses the multiplicativity of determinant and equality of the determinants of H and its transpose. The pinned upstream theorem is an open placeholder and is used only as a restatement.",
+      "hypotheses": "The multiplication is defined for two square real matrices of the same order, and positivity gives n greater than zero. All entries of H satisfy the independent sign conjunct.",
+      "nonvacuity": "The Sylvester witness verifies the order-four instance. Paley's families and later individual constructions verify other instances, while a proof of the frozen proposition must address all eligible orders.",
+      "quantifiers": "For every positive natural order divisible by four there must exist a single H for which both conjuncts hold. Equality of the two matrices quantifies extensionally over their entire entries.",
+      "scope_and_credit": "The arXiv v2 survey by Egan, Kotsireas, London and Ó Catháin, dated 3 November 2026, lists 95 open orders through 10000 in Table 5. Its first open order is 2396, so the positive multiples of four through 2392 are covered by that version. The survey verifies twelve August constructions by Alpöge, Voinov and Reynolds-Haertle, with Claude also credited in the Epoch account. Palomar version 1 verifies Paul Lezeau's declaration Hadamard.H_isHadamard for a displayed integer sign matrix of order 668, which gives a witness over the reals by entrywise inclusion. Hanson's 9 December 2026 Theorem 1 supplies orders 2396 and 2956, and Corollary 2 gives their doubles 4792 and 5912. The December 2026 Hadamard Matrix Explorer version 71 records constructions at all 750 positive multiples of four through 3000 inclusive, and 3004 is the first order at which its table has no construction. These are versioned bounds on known constructions. https://arxiv.org/html/2610.27175v2#S4.T5 https://epoch.ai/frontiermath/open-problems/hadamard https://data.palomar-registry.org/entries/PALOMAR-2026-08-17-000002-v1.json https://zenodo.org/records/25024020/files/Hanson_2026_Hadamard_2396_2956.pdf?download=1#page=1 https://www.math74.com/Hadamard/ https://www.math74.com/Hadamard/unknown",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "badbdd003e69434c12cd5eccc4ba6b294a885bef571d9f71e07eb8aef485d9cc",
+  "repository": "lean4human/L4H-20261212-193928-310B-HadamardConjecture",
+  "reviewer_operation": "site-review-ZeV_E5Kur1QkbMJtWBllKovxpNxR3aygBGUc6m17tyM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page 1500 Hadamard normalizes the entry bound to one and states the sharp determinant bound together with its equality condition. In the last paragraph on printed page 1501 he reports real examples at orders twelve and twenty and asks whether such real determinants exist whenever the order is divisible by four. The exact relevant French reads « J’ai formé des déterminants réels pour n = 12 et n = 20, sans avoir pu néanmoins reconnaître d’une façon certaine s’il en existe chaque fois que n est divisible par 4. » For real entries of absolute value at most one, the product of row norms is at most n to the power n over two. Equality in the determinant bound forces equality in both bounds, so all entries are signs and distinct rows are orthogonal. Conversely, the sign condition and the row Gram equality attain that determinant magnitude. Thus the frozen proposition captures the complete positive-order question and its logical negation supplies a counterexample order. The pinned upstream determinant predicate gives the same positive-order instances, with order zero separately witnessed in that file. Both frozen language versions give the same domain, signs, row condition and exact normalization. Their 21 inline formula occurrences render with KaTeX 0.19.1 in strict mode. The saved revision matches the frozen review coordinates, the supplied target bytes match the recorded SHA-256, and the upstream bytes match the Git blob in the intake manifest. https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n17.jpg https://archive.org/download/comptes-rendus-hebdomadaires-academie-des-sciences_1893-06-26_116_26/page/n18.jpg https://arxiv.org/html/2610.27175v2#S1",
+  "source_digest": "3ee4f99f247f3e225d5341d24958f57f8b84e4b6076669173b413c085ac3b6c8",
+  "target_id": "proposition"
+}
